@@ -24,24 +24,16 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
   final PostRepository _repository;
 
   PostsBloc({
-    required GetPosts getPosts,
-    required CreatePost createPost,
-    required UpdatePost updatePost,
-    required PatchPost patchPost,
-    required DeletePost deletePost,
-    required UploadFile uploadFile,
-    required ClearCache clearCache,
+    required this._getPosts,
+    required this._createPost,
+    required this._updatePost,
+    required this._patchPost,
+    required this._deletePost,
+    required this._uploadFile,
+    required this._clearCache,
     required InvalidateCache invalidateCache,
-    required PostRepository repository,
-  }) : _getPosts = getPosts,
-       _createPost = createPost,
-       _updatePost = updatePost,
-       _patchPost = patchPost,
-       _deletePost = deletePost,
-       _uploadFile = uploadFile,
-       _clearCache = clearCache,
-       _invalidate = invalidateCache,
-       _repository = repository,
+    required this._repository,
+  }) : _invalidate = invalidateCache,
        super(const PostsInitial()) {
     on<FetchPosts>(_onFetchPosts);
     on<CreateNewPost>(_onCreatePost);

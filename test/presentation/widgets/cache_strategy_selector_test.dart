@@ -1,5 +1,7 @@
 import 'package:apix/apix.dart';
 import 'package:apix_example_app/presentation/widgets/cache_strategy_selector.dart';
+// material_ui needs Flutter 3.47, above the 3.44 probe floor: see main.dart.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

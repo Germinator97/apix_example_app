@@ -9,9 +9,7 @@ import 'sentry_state.dart';
 class SentryBloc extends Bloc<SentryTestEvent, SentryState> {
   final TestSentry _testSentry;
 
-  SentryBloc({required TestSentry testSentry})
-    : _testSentry = testSentry,
-      super(const SentryInitial()) {
+  SentryBloc({required this._testSentry}) : super(const SentryInitial()) {
     on<TriggerTestError>(_onTriggerTestError);
     on<TriggerTimeout>(_onTriggerTimeout);
     on<TriggerNotFound>(_onTriggerNotFound);
