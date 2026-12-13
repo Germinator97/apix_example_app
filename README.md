@@ -20,7 +20,6 @@ await SentrySetup.init(
     dsn: 'YOUR_DSN_HERE',
     environment: 'development',
     tracesSampleRate: 0.0,
-    profilesSampleRate: 0.0,
     replayOnErrorSampleRate: 0.0,
     replaySessionSampleRate: 0.0,
     // v2.2: escape hatch for SentryFlutterOptions apix doesn't surface.
@@ -302,8 +301,13 @@ metricsConfig: MetricsConfig(
 
 ## Supported Platforms
 
-- ✅ iOS
-- ✅ Android
+- ⚠️ iOS — not rebuilt since the move to sentry_flutter 10, which drops
+  CocoaPods for Swift Package Manager; the Podfile here predates it.
+- ✅ Android — built with AGP 9.3.1, Gradle 9.5.0 and Kotlin 2.4.20, the
+  `flutter create` template of Flutter 3.50. These are this app's choices:
+  apix does not impose them on the apps that use it.
+
+Flutter 3.44 or newer — sentry_flutter 10's floor, and apix's.
 
 ## Running the Example
 
