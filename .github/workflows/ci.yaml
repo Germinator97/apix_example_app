@@ -21,7 +21,8 @@ name: CI
 # to catch drift between the package and the app as it happens. A red build
 # here after a package change is the signal, not a nuisance.
 #
-# Flutter is pinned: the app requires Dart SDK ^3.8.0, i.e. Flutter >= 3.32.
+# Flutter is pinned: the app requires Dart SDK ^3.12.0, i.e. Flutter >= 3.44 —
+# sentry_flutter 10's floor, and apix's.
 # Pinned everywhere but `build-stable`, which exists because a pin cannot see
 # the toolchain move.
 #
@@ -39,7 +40,7 @@ on:
   workflow_dispatch:
 
 env:
-  FLUTTER_VERSION: '3.32.0'
+  FLUTTER_VERSION: '3.44.0'
   APIX_REF: develop
   # A scheduled run starts from the default branch, master: check this app out
   # from develop instead, next to the apix develop it is built against.
@@ -175,14 +176,14 @@ jobs:
 
   build-stable:
     # The same build on today's Flutter stable, unpinned. Every other job pins
-    # 3.32.0, and a pin cannot see Flutter raise its Android floors: Gradle
+    # FLUTTER_VERSION, and a pin cannot see Flutter raise its Android floors: Gradle
     # 8.12, AGP 8.7.3 and NDK 27.0 aged here for months, green, until the
     # package's own unpinned job found them. This is how this repository
     # notices on its own. A job of its own rather than a matrix on `build`:
     # an axis would rename that job, and required checks go by name.
     #
     # The committed lock is resolved, not enforced: it pins the SDK's own
-    # packages to 3.32.0's, and a newer SDK has to move them.
+    # packages to 3.44.0's, and a newer SDK has to move them.
     name: Build APK (stable)
     runs-on: ubuntu-latest
     defaults:
