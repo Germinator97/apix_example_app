@@ -7,9 +7,7 @@ import 'envelope_state.dart';
 class EnvelopeBloc extends Bloc<EnvelopeEvent, EnvelopeState> {
   final EnvelopeDemoClient _client;
 
-  EnvelopeBloc({required EnvelopeDemoClient client})
-    : _client = client,
-      super(const EnvelopeInitial()) {
+  EnvelopeBloc({required this._client}) : super(const EnvelopeInitial()) {
     on<FetchEnvelopeUser>(_onFetchUser);
     on<FetchEnvelopeUsers>(_onFetchUsers);
     on<FetchEnvelopeRoles>(_onFetchRoles);

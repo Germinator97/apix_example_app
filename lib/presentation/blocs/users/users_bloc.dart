@@ -7,9 +7,7 @@ import 'users_state.dart';
 class UsersBloc extends Bloc<UsersEvent, UsersState> {
   final GetUsers _getUsers;
 
-  UsersBloc({required GetUsers getUsers})
-    : _getUsers = getUsers,
-      super(const UsersInitial()) {
+  UsersBloc({required this._getUsers}) : super(const UsersInitial()) {
     on<FetchUsers>(_onFetchUsers);
     on<RefreshUsers>(_onRefreshUsers);
   }

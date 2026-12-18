@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:apix/apix.dart';
+// material_ui needs Flutter 3.47, above the 3.44 probe floor: see main.dart.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -24,8 +23,8 @@ android {
     ndkVersion = "28.2.13676358"
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     defaultConfig {
@@ -52,13 +51,12 @@ android {
     }
 }
 
-// Was `android { kotlinOptions { jvmTarget = JavaVersion.VERSION_11.toString() } }`.
-// From Kotlin 2.3 the string-typed setter is an error, not a deprecation, and
-// the typed DSL lives on the project's `kotlin` extension rather than inside
-// `android`. Same JVM 11 target as compileOptions above — a change of spelling.
+// The typed DSL lives on the project's `kotlin` extension, not inside
+// `android` (the string-typed `kotlinOptions` setter is an error from Kotlin
+// 2.3). JVM 17, like compileOptions above and the Flutter 3.50 template.
 kotlin {
     compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 

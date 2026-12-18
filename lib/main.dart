@@ -1,4 +1,11 @@
 import 'package:apix/apix.dart';
+// Deprecated from Flutter 3.50 in favour of package:material_ui, which needs
+// Flutter 3.47 or newer. The device-probe floor runs this app on Flutter 3.44
+// — sentry_flutter 10's floor, and apix's — where the replacement cannot
+// resolve. Ignoring the notice is the one spelling both SDKs accept; move to
+// material_ui once that floor reaches 3.47. Every material import here does
+// the same, for this reason.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -33,7 +40,6 @@ void main() async {
       enabled: sentryDsn.isNotEmpty,
       environment: 'development',
       tracesSampleRate: 0.0,
-      profilesSampleRate: 0.0,
       replayOnErrorSampleRate: 0.0,
       replaySessionSampleRate: 0.0,
       // v2.2: escape hatch for `SentryFlutterOptions` apix doesn't surface.

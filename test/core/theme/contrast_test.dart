@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:apix_example_app/core/theme/app_theme.dart';
+// material_ui needs Flutter 3.47, above the 3.44 probe floor: see main.dart.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
