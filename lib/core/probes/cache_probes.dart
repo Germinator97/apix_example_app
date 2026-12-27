@@ -133,7 +133,12 @@ Future<ProbeOutcome> _writeFailureSendsOnce() async {
 Future<ProbeOutcome> _listingIsNotDeleting() async {
   var offline = false;
   final adapter = ScriptedAdapter((options) {
-    if (offline) throw const Unauthorized();
+    if (offline) {
+      throw DioException.connectionError(
+        requestOptions: options,
+        reason: 'offline (simulated)',
+      );
+    }
     return {'quota': 4200};
   });
   final client = ApiClientFactory.create(
