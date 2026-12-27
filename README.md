@@ -327,8 +327,9 @@ flutter test
 
 ### Device probes
 
-`flutter test` does not run `integration_test/`. Those three files answer
-questions a mock cannot, so they need a real keystore:
+`flutter test` does not run `integration_test/`. Its `probes_test.dart` runs every
+probe of the app on a device; the three files below answer questions a mock
+cannot, so they need a real keystore:
 
 ```bash
 # One device only: a phone plugged in beside the emulator silently wins.
