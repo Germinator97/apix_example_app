@@ -113,13 +113,12 @@ class RetryPolicyDemoClient {
           await _client.post<dynamic>(
             '/flaky',
             data: {'quantity': 2},
+            // A replay is only safe because the server can de-duplicate on this
+            // key. Without it, forceRetry() would reintroduce the very
+            // duplicate order the method guard prevents.
             options: Options(
-              // A replay is only safe because the server can de-duplicate on
-              // this key. Without it, forceRetry() would reintroduce the very
-              // duplicate order the method guard prevents.
-              headers: {'Idempotency-Key': 'demo-fixed-key-0001'},
               extra: {forceRetryKey: true},
-            ),
+            ).withIdempotencyKey(ApiClient.generateIdempotencyKey()),
           );
       }
     } on ServerException catch (e) {
